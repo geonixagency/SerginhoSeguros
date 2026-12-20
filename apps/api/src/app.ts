@@ -27,6 +27,7 @@ import taskRoutes from "./modules/tasks/routes";
 import importRoutes from "./modules/importacao/routes";
 import endorsementRoutes from "./modules/endorsements/routes";
 import { webhookRoutes } from "./modules/messaging/webhook";
+import integrationRoutes from "./modules/integrations/routes";
 
 export async function buildApp() {
   const app = Fastify({
@@ -101,6 +102,8 @@ export async function buildApp() {
       });
       // Webhook da Evolution: autenticado por token próprio, não por JWT.
       await api.register(webhookRoutes, { prefix: "/webhooks" });
+      // n8n (atendimento do WhatsApp): autenticado por N8N_API_TOKEN, não por JWT.
+      await api.register(integrationRoutes, { prefix: "/integrations" });
     },
     { prefix: "/api" },
   );

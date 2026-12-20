@@ -55,6 +55,8 @@ const EnvSchema = z.object({
   PORTAL_ROBOT_URL: z.string().default("http://portal-robot:8020"),
   /** Token compartilhado com o portal-robot (mesmo valor de ROBOT_TOKEN lá). */
   PORTAL_ROBOT_TOKEN: z.string().optional(),
+  /** Token do n8n (header x-api-token) para consultar se um telefone já é cliente. Vazio = rota desativada. */
+  N8N_API_TOKEN: z.string().min(24).optional(),
   /** URL pública do frontend, usada nos links enviados por e-mail (redefinição de senha). */
   WEB_URL: z.string().url().default("http://localhost:3000"),
   /** SMTP para e-mails transacionais. Sem SMTP_HOST/SMTP_FROM a redefinição por e-mail fica indisponível. */
