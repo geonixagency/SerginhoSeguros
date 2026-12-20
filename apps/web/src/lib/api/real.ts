@@ -193,6 +193,9 @@ function clientBody(d: ClientInput) {
     email: d.email?.trim() || null,
     endereco: temEndereco && e ? { ...e, complemento: e.complemento || null, uf: e.uf?.trim() ? e.uf.trim().toUpperCase() : null } : null,
     ...(d.optOut !== undefined ? { optOut: d.optOut } : {}),
+    ...(d.responsavelNome !== undefined ? { responsavelNome: d.responsavelNome?.trim() || null } : {}),
+    ...(d.responsavelTelefone !== undefined ? { responsavelTelefone: d.responsavelTelefone?.trim() || null } : {}),
+    ...(d.responsavelRelacao !== undefined ? { responsavelRelacao: d.responsavelRelacao?.trim() || null } : {}),
   };
 }
 function policyBody(d: PolicyInput) {
@@ -288,6 +291,9 @@ function clientDetail(c: ClientDetailDTO): ClientDetail {
     origem: c.origem ?? "",
     optOut: c.optOut,
     criadoEm: c.createdAt,
+    responsavelNome: c.responsavelNome,
+    responsavelTelefone: c.responsavelTelefone,
+    responsavelRelacao: c.responsavelRelacao,
     apolicesVigentes: vig.length,
     seguradoras: [...new Set(c.apolices.map((p) => p.insurer.nome))],
     ramos: [...new Set(c.apolices.map((p) => toRamo(p.ramo)))],

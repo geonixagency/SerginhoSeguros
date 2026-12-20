@@ -88,6 +88,10 @@ export const ClientCreateSchema = z.object({
   endereco: EnderecoSchema.optional().nullable(),
   origem: optStr(60),
   observacoes: optStr(4000),
+  /** Parente/contato que cuida do seguro (ex.: filho de um cliente idoso). */
+  responsavelNome: optStr(120),
+  responsavelTelefone: TelefoneSchema.optional().nullable(),
+  responsavelRelacao: optStr(60),
 });
 export type ClientCreateInput = z.infer<typeof ClientCreateSchema>;
 

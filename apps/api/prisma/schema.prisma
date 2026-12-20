@@ -166,6 +166,12 @@ model Client {
   telefone     String?
   email        String?
   endereco     Json?
+  /// Parente ou contato que cuida do seguro do cliente (ex.: filho de um idoso). Fala pelo WhatsApp no lugar dele.
+  responsavelNome     String? @map("responsavel_nome")
+  /// Só dígitos, DDD + número.
+  responsavelTelefone String? @map("responsavel_telefone")
+  /// Ex.: filho, esposa, neta.
+  responsavelRelacao  String? @map("responsavel_relacao")
   status       ClientStatus  @default(INATIVO)
   origem       String?
   optOut       Boolean       @default(false) @map("opt_out")
@@ -185,6 +191,7 @@ model Client {
   @@index([cpfCnpj])
   @@index([nome])
   @@index([telefone])
+  @@index([responsavelTelefone])
   @@map("clients")
 }
 

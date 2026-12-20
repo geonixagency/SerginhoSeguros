@@ -131,6 +131,10 @@ export interface Client {
   origem: string;
   optOut: boolean;
   criadoEm: ISODate;
+  /** Parente/contato que cuida do seguro (ex.: filho de um cliente idoso). */
+  responsavelNome?: string | null;
+  responsavelTelefone?: string | null;
+  responsavelRelacao?: string | null;
 }
 export interface ClientListItem extends Client {
   apolicesVigentes: number;
@@ -319,6 +323,9 @@ export interface ClientInput {
   email: string | null;
   endereco: Endereco | null;
   optOut?: boolean;
+  responsavelNome?: string | null;
+  responsavelTelefone?: string | null;
+  responsavelRelacao?: string | null;
 }
 export interface InstallmentInput {
   numero: number;

@@ -39,6 +39,9 @@ export function clientData(input: Partial<ClientCreateInput>) {
     endereco: input.endereco === undefined ? undefined : ((input.endereco ?? undefined) as Prisma.InputJsonValue | undefined),
     origem: input.origem,
     observacoes: input.observacoes,
+    responsavelNome: input.responsavelNome,
+    responsavelTelefone: input.responsavelTelefone,
+    responsavelRelacao: input.responsavelRelacao,
   };
 }
 
@@ -92,6 +95,9 @@ export async function getClientDetail(id: string): Promise<ClientDetailDTO> {
     origem: c.origem,
     optOut: c.optOut,
     observacoes: c.observacoes,
+    responsavelNome: c.responsavelNome,
+    responsavelTelefone: c.responsavelTelefone,
+    responsavelRelacao: c.responsavelRelacao,
     createdAt: c.createdAt.toISOString(),
     updatedAt: c.updatedAt.toISOString(),
     apolices: c.policies.map((p) => ({ ...policyDTO(p), parcelas: p.installments.map(installmentDTO), itens: p.items.map(itemDTO) })),

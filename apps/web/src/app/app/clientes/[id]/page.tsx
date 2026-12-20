@@ -26,6 +26,7 @@ import {
   ShieldCheck,
   StickyNote,
   UserRound,
+  Users,
   Zap,
   AlertTriangle,
   CircleDollarSign,
@@ -79,6 +80,15 @@ function DadosTab({ c }: { c: ClientDetail }) {
           <InfoRow icon={<Phone />} label="Telefone / WhatsApp" value={formatPhone(c.telefone)} />
           <InfoRow icon={<Mail />} label="E-mail" value={c.email} />
           <InfoRow icon={<MapPin />} label="Endereço" value={e ? `${e.logradouro}, ${e.numero} — ${e.bairro}, ${e.cidade}/${e.uf} · CEP ${e.cep}` : null} />
+          <InfoRow
+            icon={<Users />}
+            label="Contato responsável"
+            value={
+              c.responsavelNome || c.responsavelTelefone
+                ? [c.responsavelNome, c.responsavelRelacao ? `(${c.responsavelRelacao})` : null, c.responsavelTelefone ? formatPhone(c.responsavelTelefone) : null].filter(Boolean).join(" ")
+                : null
+            }
+          />
           <InfoRow icon={<BellOff />} label="Mensagens automáticas" value={c.optOut ? "Desativadas (cliente respondeu SAIR)" : "Ativas"} />
         </div>
       </Card>

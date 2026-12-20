@@ -49,6 +49,9 @@ function ClientForm({ client, onCancel, onSaved }: { client?: ClientDetail; onCa
     email: client?.email ?? "",
     endereco: { ...EMPTY_END, ...(client?.endereco ?? {}) },
     optOut: client?.optOut ?? false,
+    responsavelNome: client?.responsavelNome ?? "",
+    responsavelTelefone: client?.responsavelTelefone ?? "",
+    responsavelRelacao: client?.responsavelRelacao ?? "",
   }));
   const [err, setErr] = useState<Record<string, string>>({});
   const set = <K extends keyof ClientInput>(k: K, v: ClientInput[K]) => setF((x) => ({ ...x, [k]: v }));
@@ -75,9 +78,11 @@ function ClientForm({ client, onCancel, onSaved }: { client?: ClientDetail; onCa
     const tel = onlyDigits(f.telefone ?? "");
     if (tel && (tel.length < 10 || tel.length > 13)) er.telefone = "Telefone com DDD (10 ou 11 dígitos)";
     if (f.endereco?.uf && f.endereco.uf.trim().length !== 2) er.uf = "UF com 2 letras";
+    const telResp = onlyDigits(f.responsavelTelefone ?? "");
+    if (telResp && (telResp.length < 10 || telResp.length > 13)) er.responsavelTelefone = "Telefone com DDD (10 ou 11 dígitos)";
     setErr(er);
     if (Object.keys(er).length) return;
-    save.mutate({ ...f, cpfCnpj: doc, telefone: tel || null, nascimento: f.nascimento || null });
+    save.mutate({ ...f, cpfCnpj: doc, telefone: tel || null, nascimento: f.nascimento || null, responsavelTelefone: telResp || null });
   }
 
   const e = f.endereco ?? EMPTY_END;
@@ -125,6 +130,19 @@ function ClientForm({ client, onCancel, onSaved }: { client?: ClientDetail; onCa
         </Field>
         <Field label="UF" htmlFor="cf-uf" error={err.uf} className="sm:col-span-1">
           <Input id="cf-uf" value={e.uf} onChange={(x) => setEnd("uf", x.target.value.toUpperCase())} maxLength={2} aria-invalid={!!err.uf} />
+        </Field>
+      </fieldset>
+      <fieldset className="grid gap-3 rounded-xl border border-border p-4 sm:grid-cols-6">
+        <legend className="px-1 text-xs font-bold uppercase tracking-[0.12em] text-muted">Contato responsável</legend>
+        <p className="text-xs text-muted sm:col-span-6">Parente ou pessoa que cuida do seguro e conversa com a corretora no lugar do cliente (ex.: filho de um cliente idoso). O atendimento do WhatsApp reconhece esse número.</p>
+        <Field label="Nome" htmlFor="cf-resp-nome" className="sm:col-span-3">
+          <Input id="cf-resp-nome" value={f.responsavelNome ?? ""} onChange={(x) => set("responsavelNome", x.target.value)} maxLength={120} />
+        </Field>
+        <Field label="Relação" htmlFor="cf-resp-rel" className="sm:col-span-3">
+          <Input id="cf-resp-rel" placeholder="Ex.: filho, esposa, neta" value={f.responsavelRelacao ?? ""} onChange={(x) => set("responsavelRelacao", x.target.value)} maxLength={60} />
+        </Field>
+        <Field label="Telefone / WhatsApp" htmlFor="cf-resp-tel" error={err.responsavelTelefone} className="sm:col-span-3">
+          <Input id="cf-resp-tel" type="tel" inputMode="tel" placeholder="DDD + número" value={f.responsavelTelefone ?? ""} onChange={(x) => set("responsavelTelefone", x.target.value)} aria-invalid={!!err.responsavelTelefone} />
         </Field>
       </fieldset>
       {client && (

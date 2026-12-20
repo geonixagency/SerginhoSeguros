@@ -189,6 +189,9 @@ export interface ClientDetailDTO {
   origem: string | null;
   optOut: boolean;
   observacoes: string | null;
+  responsavelNome: string | null;
+  responsavelTelefone: string | null;
+  responsavelRelacao: string | null;
   createdAt: string;
   updatedAt: string;
   apolices: PolicyDetailDTO[];
