@@ -36,6 +36,8 @@ export interface Candidato {
   nome: string;
   status: string;
   telefone: string | null;
+  /** Só dígitos: 14 = CNPJ (empresa). */
+  cpf_cnpj?: string | null;
 }
 
 /** Mesmo DDD e mesmos 8 dígitos finais (o 9º dígito pode faltar no cadastro ou no WhatsApp). */
@@ -75,7 +77,7 @@ export default async function integrationRoutes(app: FastifyInstance) {
 
     // Pré-filtro no banco pelos 8 finais (só dígitos); DDD e formato conferidos em memória.
     const candidatos = await prisma.$queryRaw<Candidato[]>`
-      SELECT id, nome, status::text AS status, telefone FROM clients
+      SELECT id, nome, status::text AS status, telefone, cpf_cnpj FROM clients
       WHERE telefone IS NOT NULL AND right(regexp_replace(telefone, '\\D', '', 'g'), 8) = ${tel.slice(-8)}`;
     const clientes = mesmosTelefones(tel, candidatos).sort((a, b) => (a.status === b.status ? 0 : a.status === "ATIVO" ? -1 : 1));
     req.log.info({ encontrados: clientes.length }, "n8n: consulta de cliente por telefone");
@@ -83,7 +85,9 @@ export default async function integrationRoutes(app: FastifyInstance) {
       encontrado: clientes.length > 0,
       total: clientes.length,
       ativo: clientes.some((c) => c.status === "ATIVO"),
-      nome_saudacao: nomeSaudacao(clientes, q.nome_perfil),
+      // Empresa (CNPJ) não tem "primeiro nome": a saudação vai sem nome.
+      nome_saudacao: nomeSaudacao(clientes.filter((c) => (c.cpf_cnpj ?? "").replace(/\D/g, "").length !== 14), q.nome_perfil),
+      empresa: clientes.length > 0 && clientes.every((c) => (c.cpf_cnpj ?? "").replace(/\D/g, "").length === 14),
       clientes: clientes.slice(0, 5).map((c) => ({ nome: c.nome, primeiro_nome: primeiroNome(c.nome), status: c.status })),
     };
   });
